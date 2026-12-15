@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Road.plus · Твій шлях попереду</title>
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.6.1/dist/maplibre-gl.css">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="brand"><b>Road<span>.plus</span></b><span>Твій шлях попереду</span></header>
+  <main class="planner">
+    <aside class="panel">
+      <h1>Аналітика<span>+</span></h1>
+      <p id="selection" aria-live="polite"></p>
+      <form id="settings">
+        <label>Витрата, л/100 км<input name="consumption" type="number" min=".1" step=".1" value="6.5" required></label>
+        <label>Ціна за літр<input name="price" type="number" min="0" step=".01" value="55" required></label>
+        <label>Валюта ціни<select name="currency"><option>UAH</option><option>EUR</option><option>USD</option></select></label>
+        <label>Одиниці відстані<select name="units"><option value="km">Кілометри</option><option value="mi">Милі</option></select></label>
+        <label>Температура, °C<input name="temp" type="number" min="-100" max="70" value="15" required></label>
+        <label>Нерівність, 0–1<input name="roughness" type="number" min="0" max="1" step=".01" value="0" required></label>
+        <button id="analyze" disabled>Розрахувати маршрут</button>
+        <button id="reset" class="panel__secondary" type="button">Очистити точки</button>
+      </form>
+      <p id="status" role="status"></p><output id="metrics"></output>
+      <section id="profile" hidden><h2>Профіль висот</h2><div id="chart"></div></section>
+    </aside>
+    <div id="map" aria-label="Карта вибору маршруту"></div>
+  </main>
+  <script type="module" src="/src/main.js"></script>
+</body></html>

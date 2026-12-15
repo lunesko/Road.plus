@@ -1,0 +1,15 @@
+spring:
+  data:
+    mongodb:
+      uri: ${SPRING_DATA_MONGODB_URI:mongodb://localhost:27017/roadplus}
+      auto-index-creation: true
+  mvc:
+    problemdetails:
+      enabled: true
+  jackson:
+    deserialization:
+      fail-on-null-for-primitives: true
+      fail-on-missing-creator-properties: true
+road:
+  routing-url: ${ROUTING_URL:https://router.project-osrm.org}
+  elevation-url: ${ELEVATION_URL:}
